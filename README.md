@@ -1,6 +1,24 @@
 # MarketScope
 
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F766E?style=flat-square&logo=tailwindcss&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-007F73?style=flat-square&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=black)
+
 MarketScope is a local financial analytics dashboard for AAPL, MSFT, and TSLA. It combines stored daily market history with a one-session closing-price forecast and a comparison against a previous-close baseline.
+
+## Dashboard preview
+
+| Market Overview | Forecasting Lab |
+| --- | --- |
+| [![Market Overview with stock metrics and historical closing prices](screenshots/marketoverview.png)](screenshots/marketoverview.png) | [![Forecasting Lab with the forecast summary and backtest](screenshots/forecastinglab.png)](screenshots/forecastinglab.png) |
+
+| Model Performance | Data Explorer |
+| --- | --- |
+| [![Model Performance with evaluation metrics and error charts](screenshots/modelperformance.png)](screenshots/modelperformance.png) | [![Data Explorer with date filters and a historical trading table](screenshots/dataexplorer.png)](screenshots/dataexplorer.png) |
 
 ## Features
 
@@ -18,6 +36,17 @@ The frontend uses Next.js App Router, React, TypeScript, Tailwind CSS, Recharts,
 - The ETL fetches daily Yahoo Finance data through yfinance and upserts it into SQLite by symbol and trading date.
 - The browser calls same-origin Next.js route handlers, which proxy history and forecast requests to FastAPI on `127.0.0.1:8000`.
 - FastAPI reads stored history and runs the forecasting engine on demand. The dashboard uses SQLite-backed data for its history and forecasts.
+
+```mermaid
+flowchart LR
+    Browser["Browser dashboard"] --> Next["Next.js API proxy"]
+    Next -->|"History and forecast requests"| API["FastAPI"]
+    API -->|"Stored history"| DB[("SQLite")]
+    API -->|"Forecast requests"| Model["Forecasting engine"]
+    Model -->|"Stored closes"| DB
+    Yahoo["Yahoo Finance"] -->|"Daily OHLCV"| ETL["Python ETL"]
+    ETL -->|"Upsert by symbol and date"| DB
+```
 
 ## Project structure
 
