@@ -1,0 +1,41 @@
+# Python environments, caches, and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+
+# Node and Next.js output
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+/frontend/out/
+/frontend/build/
+/frontend/coverage/
+
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated SQLite databases and sidecar files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# OS metadata
+.DS_Store
+Thumbs.db
